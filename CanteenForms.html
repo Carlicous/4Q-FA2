@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canteen Forms!</title>
+</head>
+<body>
+
+<!-- This is a form that contains details for the student's/staff's order-->
+    <form onsubmit="return printReceipt(); ">
+
+        <!-- This asks for the full name of the customer-->
+        <label for="fullName"> FULL name:</label>
+        <input type="text" id="fullName" required>
+    <br>
+
+        <!-- This asks for the section of the customer or if they do belong to a class-->
+        <label for="gradeSection"> Grade & Section:</label>
+        <input type="text" id="gradeSection" placeholder="NA for FNS" required>
+    <br>
+    <br>
+
+        <!-- This asks what food does the customer want-->
+        <label for="food"> Food: </label>
+        <select id="food">
+            <option value="Chicken meal"> Chicken meal (₱75) </option>
+            <option value="Pork meal"> Pork meal (₱85) </option>
+            <option value="Beef meal"> Beef meal (₱105) </option>
+        </select>
+    <br>
+
+        <!-- This asks how much food does the customer want-->
+        <label for="Quantity"> Quantity (Max of 5): </label>
+        <input type="number" id="Quantity" min="1" max="5" required>
+    <br>
+    <br>
+
+        <!-- This asks if the customer is a student or a staff-->
+        <label for="clientType"> Client Type: </label>
+        <br>
+        <select id="clientType">
+            <option value="Faculty/Staff"> Faculty/Staff </option>
+            <option value="Student"> Student </option>
+        </select>
+    <br>
+    <br>
+    <br>
+
+        <!-- This is the submit button to press when finished answering the form-->
+        <input type="submit" value="Place Order">
+    </form>
+
+    <p id="Body"></p>
+
+
+    <script>
+        //This function calculates the sub-total of the order
+        function calculateSubtotal(order, qty) {
+
+            let price = 0;
+
+            switch(order) {
+                case "Chicken meal": price = 75; break;
+                case "Pork meal": price = 85; break;
+                case "Beef meal": price = 105; break;
+                default: return "Item not found";
+            }
+            return price * qty;
+        }
+
+        //This function analyzes if the customer is a student and will calculate the discount subtracted
+        function calculateDiscount(subtotal, cust) {
+
+            if (cust === "Student") {
+                return subtotal * 0.20;
+            }
+            return 0;
+        }
+
+        //This function prints the order summary of the customer
+        function printReceipt() {
+
+            let name = document.getElementById("fullName").value;
+            let grade = document.getElementById("gradeSection").value;
+            let order = document.getElementById("food").value;
+            let qty = parseInt(document.getElementById("Quantity").value);
+            let cust = document.getElementById("clientType").value;
+
+            let subtotal = calculateSubtotal(order, qty);
+
+            if (subtotal === "Item not found") {
+                document.getElementById("Body").innerHTML = "ERROR: Item not found. Please Try Again.";
+                return false;
+            }
+            
+            let discount = calculateDiscount(subtotal, cust);
+            let total = subtotal - discount;
+
+            document.getElementById("Body").innerHTML = 
+            "ORDER SUMMARY" + "<br>" + "<br>" +
+            "Name: " + name + "<br>" +
+            "Grade and Section: " + grade + "<br>" +
+            "Order: " + order + "<br>" +
+            "Quantity: " + qty + "<br>" +
+            "Subtotal: Php " + subtotal.toFixed(2) + "<br>" +
+            "Discount: Php " + discount.toFixed(2) + "<br>" +
+            "Total: Php " + total.toFixed(2);
+
+            return false;
+        }
+    </script>
+</body>
+</html>
